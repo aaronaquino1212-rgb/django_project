@@ -1,0 +1,57 @@
+AAA_Django integration
+
+requirements.txt contains all dependencies and version constraints from CRM Django.zip.
+Install using: python -m pip install -r requirements.txt
+
+Entry points:
+- Root manage.py uses config.settings and the existing root SQLite database.
+- student_information_system/manage.py uses PostgreSQL settings.
+- Both configurations now register students and teachers and expose the same routes.
+
+Routes:
+/ and /home/                         Home
+/students/list/                     List students
+/students/create/                   Create student
+/students/<id>/                     View student
+/students/<id>/edit/                Edit student
+/students/<id>/delete/              Confirm deletion; only POST deletes
+/teachers/list/                     List teachers
+/teachers/create/                   Create teacher
+/teachers/<id>/                     View teacher
+/teachers/<id>/edit/                Edit teacher
+/teachers/<id>/delete/              Confirm deletion; only POST deletes
+/admin/                             Django administration
+
+Migration files have been prepared but have NOT been executed.
+Existing student migrations 0001 and 0002 are preserved. Migration 0003 splits
+the existing name at the first whitespace into first_name and last_name.
+The address field and existing nonunique student email behavior are retained;
+unlike the ZIP, existing duplicate student emails will not block migration.
+Teacher migrations 0001 and 0002 were copied from the reference project.
+
+Render configuration (upload source files, not venv, SQLite databases, or secrets):
+Use repository root as the service root.
+Build command: pip install -r requirements.txt
+Start command:
+gunicorn --chdir student_information_system --pythonpath .. student_information_system.wsgi:application
+
+Set these environment variables on Render:
+DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD
+PGSSLMODE=require
+DJANGO_SECRET_KEY=<your private random secret>
+DJANGO_DEBUG=false
+DJANGO_ALLOWED_HOSTS=<your service hostname, comma-separated if needed>
+RENDER_EXTERNAL_HOSTNAME is also recognized automatically when present.
+Database credentials are no longer hardcoded in PostgreSQL settings.
+
+When you are ready to apply migrations yourself:
+python rendermigration.py
+This targets PostgreSQL using the DB_* environment variables and requires TLS.
+For local administration, render_manage.py also accepts a private
+render-db.local.json containing those five DB_* string values. Environment
+variables take precedence. Never upload that credentials file.
+For SQLite instead, the separate command is: python manage.py migrate
+
+Important: CRUD pages retain the reference project's unrestricted access.
+Add authentication and appropriate permissions before public use with real data.
+No migrations, tests, seeders, or database commands were run during integration.

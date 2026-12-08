@@ -1,0 +1,6 @@
+# Match the Django version used by this project.
+Django==6.1.3
+# Production WSGI server for Render (Linux).
+gunicorn>=23.0,<24.0
+# PostgreSQL driver, including its binary dependencies.
+psycopg[binary]>=3.2,<4.0

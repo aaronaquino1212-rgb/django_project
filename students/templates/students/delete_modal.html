@@ -1,0 +1,12 @@
+<dialog id="delete-dialog" class="delete-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-description">
+    <div class="portal-icon warning-icon">{% include 'students/icon.html' with icon='trash' %}</div>
+    <h2 id="delete-dialog-title">Delete <span data-record-type>record</span>?</h2>
+    <p id="delete-dialog-description">You are about to delete <strong data-record-name></strong>. This action cannot be undone.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="button" class="dialog-button" data-cancel-delete autofocus>Cancel</button>
+            <button type="submit" class="dialog-button destructive">{% include 'students/icon.html' with icon='trash' %}Delete</button>
+        </div>
+    </form>
+</dialog>

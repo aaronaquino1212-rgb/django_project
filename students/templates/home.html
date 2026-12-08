@@ -1,0 +1,10 @@
+{% extends 'students/base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero"><span class="eyebrow">Your campus, connected</span><h1>A place for every learner.<br>A space for every educator.</h1>
+    <p class="intro">Welcome to your school workspace. Keep student and teacher information organized in one place.</p></section>
+<div class="portals">
+<section class="card portal"><div class="portal-icon">{% include 'students/icon.html' with icon='students' %}</div><h2>Students</h2><p class="intro">Student profiles, courses, and contact details.</p><div class="portal-footer"><span>STUDENT DIRECTORY</span><a class="icon-button primary" href="{% url 'student_list' %}" aria-label="Open student directory" title="Open student directory">{% include 'students/icon.html' with icon='arrow' %}</a></div></section>
+<section class="card portal teacher"><div class="portal-icon">{% include 'students/icon.html' with icon='teacher' %}</div><h2>Teachers</h2><p class="intro">Teacher profiles, subjects, and departments.</p><div class="portal-footer"><span>TEACHER DIRECTORY</span><a class="icon-button primary" href="{% url 'teacher_list' %}" aria-label="Open teacher directory" title="Open teacher directory">{% include 'students/icon.html' with icon='arrow' %}</a></div></section>
+</div>
+{% endblock %}
