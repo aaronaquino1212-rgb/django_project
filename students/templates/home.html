@@ -1,10 +1,11 @@
 {% extends 'students/base.html' %}
-{% block title %}Home{% endblock %}
+{% block title %}Overview{% endblock %}
 {% block content %}
-<section class="hero"><span class="eyebrow">Your campus, connected</span><h1>A place for every learner.<br>A space for every educator.</h1>
-    <p class="intro">Welcome to your school workspace. Keep student and teacher information organized in one place.</p></section>
+<div class="heading"><div><span class="eyebrow">Administration workspace</span><h1>Campus overview</h1><p class="intro">Your school community, organized in one place.</p></div></div>
+<section class="hero"><div><span class="eyebrow">AAA Campus</span><h1>Good administration.<br>More room to grow.</h1><p class="intro">Keep student information up to date and give every educator a place in your school directory.</p></div><div class="hero-note"><span class="eyebrow">Start with a person</span><h2>Welcome someone new.</h2><p>Add a student profile or register a teacher with their subject and department.</p><div class="actions"><a class="button primary" href="{% url 'student_create' %}">{% include 'students/icon.html' with icon='plus' %}Add student</a><a class="button" href="{% url 'teacher_create' %}">Add teacher</a></div></div></section>
+<div class="section-heading"><h2>Your directories</h2><span>Find, review, and manage records</span></div>
 <div class="portals">
-<section class="card portal"><div class="portal-icon">{% include 'students/icon.html' with icon='students' %}</div><h2>Students</h2><p class="intro">Student profiles, courses, and contact details.</p><div class="portal-footer"><span>STUDENT DIRECTORY</span><a class="icon-button primary" href="{% url 'student_list' %}" aria-label="Open student directory" title="Open student directory">{% include 'students/icon.html' with icon='arrow' %}</a></div></section>
-<section class="card portal teacher"><div class="portal-icon">{% include 'students/icon.html' with icon='teacher' %}</div><h2>Teachers</h2><p class="intro">Teacher profiles, subjects, and departments.</p><div class="portal-footer"><span>TEACHER DIRECTORY</span><a class="icon-button primary" href="{% url 'teacher_list' %}" aria-label="Open teacher directory" title="Open teacher directory">{% include 'students/icon.html' with icon='arrow' %}</a></div></section>
+<section class="card portal"><div class="portal-icon">{% include 'students/icon.html' with icon='students' %}</div><h2>Students</h2><p class="intro">Manage enrollment details, courses, and student contact information.</p><div class="portal-footer"><span>STUDENT RECORDS</span><a class="button" href="{% url 'student_list' %}">View students {% include 'students/icon.html' with icon='arrow' %}</a></div></section>
+<section class="card portal teacher"><div class="portal-icon">{% include 'students/icon.html' with icon='teacher' %}</div><h2>Teachers</h2><p class="intro">Keep faculty profiles, teaching subjects, and departments up to date.</p><div class="portal-footer"><span>FACULTY RECORDS</span><a class="button" href="{% url 'teacher_list' %}">View teachers {% include 'students/icon.html' with icon='arrow' %}</a></div></section>
 </div>
 {% endblock %}

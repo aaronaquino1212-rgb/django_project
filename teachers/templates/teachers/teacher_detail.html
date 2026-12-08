@@ -1,8 +1,9 @@
 {% extends 'students/base.html' %}
 {% block title %}{{ teacher.name }}{% endblock %}
 {% block content %}
+<a class="back-link" href="{% url 'teacher_list' %}">&larr; Back to teachers</a>
 <section class="card">
-    <h1>{{ teacher.name }}</h1>
+    <div class="profile-heading"><span class="eyebrow">teacher profile</span><div class="portal-icon">{% include 'students/icon.html' with icon='teacher' %}</div><h1>{{ teacher.name }}</h1><p>Personal and faculty information</p></div>
     <dl>
         <dt>Teacher ID</dt><dd>{{ teacher.teacher_id }}</dd>
         <dt>First name</dt><dd>{{ teacher.first_name }}</dd>
@@ -12,8 +13,8 @@
         <dt>Email</dt><dd>{{ teacher.email }}</dd>
     </dl>
     <div class="actions">
-        <a class="icon-button primary" href="{% url 'teacher_update' teacher.pk %}" aria-label="Edit teacher" title="Edit teacher">{% include 'students/icon.html' with icon='edit' %}</a>
-        <a class="icon-button danger" href="{% url 'teacher_delete' teacher.pk %}" data-delete-name="{{ teacher.name }}" data-delete-type="teacher" aria-label="Delete teacher" title="Delete teacher">{% include 'students/icon.html' with icon='trash' %}</a>
+        <a class="button primary" href="{% url 'teacher_update' teacher.pk %}" aria-label="Edit profile" title="Edit teacher">{% include 'students/icon.html' with icon='edit' %}Edit profile</a>
+        <a class="button danger" href="{% url 'teacher_delete' teacher.pk %}" data-delete-name="{{ teacher.name }}" data-delete-type="teacher" aria-label="Delete teacher" title="Delete teacher">{% include 'students/icon.html' with icon='trash' %}Delete teacher</a>
     </div>
 </section>
 {% endblock %}

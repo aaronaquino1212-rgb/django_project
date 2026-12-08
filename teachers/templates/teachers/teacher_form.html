@@ -1,7 +1,9 @@
 {% extends 'students/base.html' %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
+<a class="back-link" href="{% url 'teacher_list' %}">&larr; Back to teachers</a>
 <section class="card">
+    <span class="eyebrow">teacher information</span>
     <h1>{{ title }}</h1>
     {% if form.instance.pk %}
     <p>Teacher ID: <strong>{{ form.instance.teacher_id }}</strong></p>
@@ -22,8 +24,8 @@
         {% endfor %}
         </div>
         <div class="actions">
-            <button type="submit" class="icon-button primary" aria-label="Save teacher" title="Save teacher">{% include 'students/icon.html' with icon='check' %}</button>
-            <a class="icon-button " href="{% url 'teacher_list' %}" aria-label="Cancel" title="Cancel">{% include 'students/icon.html' with icon='close' %}</a>
+            <button type="submit" class="button primary" aria-label="Save teacher" title="Save teacher">{% include 'students/icon.html' with icon='check' %}Save teacher</button>
+            <a class="button" href="{% url 'teacher_list' %}" aria-label="Cancel" title="Cancel">{% include 'students/icon.html' with icon='close' %}Cancel</a>
         </div>
     </form>
 </section>

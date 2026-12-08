@@ -1,18 +1,19 @@
 {% extends 'students/base.html' %}
 {% block title %}Teachers{% endblock %}
 {% block content %}
-<div class="heading"><div><span class="eyebrow">Campus directory</span><h1>Teachers</h1><p class="intro">Manage teacher records and profile information.</p></div><a class="icon-button primary" href="{% url 'teacher_create' %}" aria-label="Add teacher" title="Add teacher">{% include 'students/icon.html' with icon='plus' %}</a></div>
-<div class="table-wrapper">
+<div class="heading"><div><span class="eyebrow">Faculty directory</span><h1>Teachers</h1><p class="intro">Manage teacher records and profile information.</p></div><a class="button primary" href="{% url 'teacher_create' %}" aria-label="Add teacher" title="Add teacher">{% include 'students/icon.html' with icon='plus' %}Add teacher</a></div>
+<p class="table-caption">{{ teachers|length }} teacher{{ teachers|length|pluralize }} in your directory</p>
+<div class="table-wrapper" role="region" aria-label="Teacher directory" tabindex="0">
 <table>
-<thead><tr><th scope="col">Teacher ID</th><th scope="col">First name</th><th scope="col">Last name</th><th scope="col">Subject</th><th scope="col">Department</th><th scope="col">Email</th><th scope="col">Actions</th></tr></thead>
+<thead><tr><th scope="col">Teacher ID</th><th scope="col">Name</th><th scope="col">Subject</th><th scope="col">Department</th><th scope="col">Email</th><th scope="col">Actions</th></tr></thead>
 <tbody>
 {% for teacher in teachers %}
 <tr>
-<td><span class="record-id">{{ teacher.teacher_id }}</span></td><td>{{ teacher.first_name }}</td><td>{{ teacher.last_name }}</td><td>{{ teacher.subject }}</td><td>{{ teacher.department }}</td><td>{{ teacher.email }}</td>
+<td><span class="record-id">{{ teacher.teacher_id }}</span></td><td><a class="person-name" href="{% url 'teacher_detail' teacher.pk %}">{{ teacher.name }}</a></td><td>{{ teacher.subject }}</td><td>{{ teacher.department }}</td><td>{{ teacher.email }}</td>
 <td><div class="actions"><a class="icon-button " href="{% url 'teacher_detail' teacher.pk %}" aria-label="View teacher {{ teacher.name }}" title="View teacher {{ teacher.name }}">{% include 'students/icon.html' with icon='eye' %}</a><a class="icon-button " href="{% url 'teacher_update' teacher.pk %}" aria-label="Edit teacher {{ teacher.name }}" title="Edit teacher {{ teacher.name }}">{% include 'students/icon.html' with icon='edit' %}</a><a class="icon-button danger" href="{% url 'teacher_delete' teacher.pk %}" data-delete-name="{{ teacher.name }}" data-delete-type="teacher" aria-label="Delete teacher {{ teacher.name }}" title="Delete teacher {{ teacher.name }}">{% include 'students/icon.html' with icon='trash' %}</a></div></td>
 </tr>
 {% empty %}
-<tr><td colspan="7" class="empty-state">No teachers available. Add a teacher to get started.</td></tr>
+<tr><td colspan="6" class="empty-state">No teachers available. Add a teacher to get started.</td></tr>
 {% endfor %}
 </tbody>
 </table>
