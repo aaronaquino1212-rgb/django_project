@@ -77,7 +77,7 @@ WSGI_APPLICATION = 'student_information_system.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-
+#aaron
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
